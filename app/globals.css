@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #060012;
+  --background-alt: #0b0211;
+  --foreground: #f5f3ff;
+  --accent: #7f5af0;
+  --accent-soft: #a855f7;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --shadow-neon: 0 0 25px rgba(127, 90, 240, 0.9);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1c0730 0, #060012 45%, #05000d 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+main {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+.neon-orb {
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.9), 0 0 80px rgba(59, 130, 246, 0.6);
+}
+
+.glass-panel {
+  background: radial-gradient(circle at top left, rgba(148, 163, 253, 0.16), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.08), transparent 55%),
+    rgba(15, 23, 42, 0.75);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(148, 163, 253, 0.35);
+  backdrop-filter: blur(24px);
+}
+
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #6a0dad, #2e0a47, #7f5af0);
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.7;
+}
+
+.blur-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.9;
+}
+
+.blur-orb--hero {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(148, 163, 253, 0.5), transparent 70%);
+}
+
+.blur-orb--center {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.4), transparent 70%);
+}
+
+.section-label {
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-orbit {
+  0%,
+  100% {
+    box-shadow: 0 0 25px rgba(127, 90, 240, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(129, 140, 248, 0.95);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.animate-pulse-orbit {
+  animation: pulse-orbit 4s ease-in-out infinite;
+}
+
+.mono-separator {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  letter-spacing: 0.12em;
 }
